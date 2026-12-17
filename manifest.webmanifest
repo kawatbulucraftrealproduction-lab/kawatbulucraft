@@ -1,0 +1,11 @@
+{
+  "name": "FloraCraft International",
+  "short_name": "FloraCraft",
+  "description": "Hadiah handmade dari kawat bulu untuk momen yang berarti.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffafc",
+  "theme_color": "#f6a9c9",
+  "icons": [{"src":"images/floracraft-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8dce8"><title>FloraCraft • Pembayaran QRIS</title>
+<style>
+:root{--pink:#d77fa5;--deep:#71334f;--ink:#402638;--soft:#fff5f9}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 14px 50px;background:radial-gradient(circle at 10% 5%,#f7d6e5 0,transparent 30%),radial-gradient(circle at 90% 80%,#f3d9c8 0,transparent 28%),linear-gradient(145deg,#fffafd,#f7eaf0);font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink);overflow-x:hidden}
+body:before,body:after{content:"✿";position:fixed;z-index:-1;color:#d889aa20;font-size:220px;animation:float 12s ease-in-out infinite;pointer-events:none}body:before{top:5%;left:-50px}body:after{right:-50px;bottom:2%;animation-delay:-6s}
+.card{max-width:600px;margin:20px auto;background:#ffffffdf;border:1px solid #fff;border-radius:30px;padding:clamp(20px,5vw,36px);box-shadow:0 28px 90px #66334b20;backdrop-filter:blur(18px);animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.brand{text-align:center;font-size:27px;font-weight:900;letter-spacing:-1px}.brand small{display:block;font-size:10px;letter-spacing:3px;color:#a55e7c;margin-top:6px}
+h1{text-align:center;font-size:clamp(25px,6vw,34px);margin:30px 0 8px;letter-spacing:-1px}.lead{text-align:center;color:#8c7180;font-size:14px;line-height:1.7;margin:0 auto 24px;max-width:420px}
+label{display:block;font-size:12px;font-weight:800;margin:16px 0 7px;color:#71455a}input,select{width:100%;padding:15px;border:1px solid #ead5df;border-radius:14px;background:#fffafd;color:var(--ink);font-size:15px;outline:none;transition:.25s}
+input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 4px #d77fa522}
+button,.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:15px;padding:15px 18px;background:linear-gradient(120deg,#e89fbd,#a94e78);color:white;font-weight:850;font-size:14px;text-decoration:none;cursor:pointer;box-shadow:0 7px 0 #793854,0 14px 28px #a94e7830;transition:transform .25s,filter .25s;width:100%;margin-top:20px}
+button:hover,.wa:hover{transform:translateY(-3px);filter:saturate(1.12)}button:active{transform:translateY(2px);box-shadow:0 3px 0 #793854}button:disabled{opacity:.65;cursor:wait;transform:none}
+.status{font-size:12px;line-height:1.7;color:#8b7180;margin-top:14px;min-height:18px;text-align:center}
+.result{display:none;margin-top:24px;padding:22px;border-radius:22px;background:linear-gradient(145deg,#fff4f8,#fff);border:1px solid #f0d9e3;text-align:center;animation:rise .5s ease both}
+.order{font-weight:850;color:#753453;font-size:13px;overflow-wrap:anywhere}.amount{font-size:28px;font-weight:950;color:#71334f;margin:8px 0}
+.qr{display:block;width:min(320px,100%);margin:18px auto;border-radius:14px;border:8px solid white;box-shadow:0 8px 30px #57364a18}
+.qr-note{font-size:12px;color:#846b79;line-height:1.7}.warn{background:#fff4df;padding:14px;border-radius:14px;color:#76562b;font-size:11px;line-height:1.7;margin-top:18px}
+.manual{display:none;margin-top:18px;padding-top:20px;border-top:1px dashed #e8cbd8}.manual h2{font-size:18px;margin:0 0 8px}.manual img{width:min(340px,100%);display:block;margin:14px auto;border:8px solid white;border-radius:14px;box-shadow:0 8px 30px #57364a18}
+.manual .small{font-size:11px;color:#846b79;line-height:1.7}.pill{display:inline-block;padding:6px 11px;border-radius:99px;background:#f8e5ee;color:#914d6d;font-size:10px;font-weight:850;letter-spacing:1px;margin-bottom:10px}
+a.back{display:block;text-align:center;color:#9b3c68;margin-top:22px;font-size:13px}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-35px) rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="card">
+<div class="brand">flora🌷craft<small>SECURE PAYMENT EXPERIENCE</small></div>
+<h1>Waktunya checkout 💗</h1><p class="lead">Isi detail pesananmu. Sistem akan mencoba membuat QRIS dinamis. Jika layanan pembayaran belum aktif, tersedia QRIS merchant untuk pembayaran manual.</p>
+<form id="form">
+<label for="product">Produk yang dipesan</label><select id="product" required><option value="">Pilih produk</option>
+<option>Cermin bunga kawat bulu</option><option>Pot bunga warna-warni</option><option>Vas bunga pink</option><option>Cermin mini hias bunga</option><option>Gantungan kunci cherry couple</option><option>Gantungan kunci cherry</option><option>Gantungan kunci ice cream</option><option>Gantungan kunci donut</option><option>Scrunchie kawat bulu</option><option>Gantungan mini pink cup</option><option>Gantungan kunci cherry bulat</option><option>Gantungan kunci pita couple</option><option>Gantungan kunci pita pink blue</option><option>Gantungan kunci awan biru</option><option>Pot bunga pink putih</option></select>
+<label for="quantity">Jumlah</label><input id="quantity" type="number" min="1" max="20" value="1" required>
+<label for="name">Nama pemesan</label><input id="name" maxlength="60" required placeholder="Nama kamu">
+<label for="phone">Nomor WhatsApp</label><input id="phone" type="tel" required placeholder="08xxxxxxxxxx">
+<button id="pay" type="submit">Lanjut ke pembayaran QRIS ✦</button><p class="status" id="status" aria-live="polite"></p>
+</form>
+<section class="result" id="result" aria-live="polite">
+<span class="pill" id="mode">QRIS PEMBAYARAN</span><div class="order" id="order"></div><div class="amount" id="amount"></div>
+<p class="qr-note" id="qrText">Scan QRIS menggunakan aplikasi pembayaran yang mendukung QRIS.</p>
+<img class="qr" id="qr" alt="Kode QRIS pembayaran" hidden>
+<div id="manual" class="manual"><h2>QRIS Merchant BloomFlorist</h2><p class="small">Scan QR di bawah melalui aplikasi pembayaran pilihanmu. Masukkan nominal sesuai total pesanan yang tertera di atas, lalu pastikan nama merchant yang muncul cocok sebelum menyelesaikan pembayaran.</p><img src="../../images/qris-merchant-qhd.jpg" alt="QRIS merchant BloomFlorist Mainan"><p class="small"><b>Penting:</b> QRIS merchant ini bersifat statis. Status pembayaran tidak dapat terverifikasi otomatis oleh website. Setelah membayar, kirim bukti transaksi ke admin untuk pengecekan manual.</p><a class="wa" id="sendProof" target="_blank" rel="noopener">Kirim bukti pembayaran ke WhatsApp</a></div>
+<button id="check" type="button" style="display:none">Periksa status pembayaran</button><p id="paidStatus" class="status"></p>
+</section>
+<div class="warn"><b>Keamanan:</b> Jangan pernah memberikan PIN, OTP, atau password. Jangan menganggap pembayaran berhasil hanya dari screenshot. Untuk QRIS dinamis, status lunas harus berasal dari notifikasi resmi penyedia pembayaran.</div>
+<a class="back" href="../../index.html">← Kembali ke FloraCraft</a>
+</main>
+<script>
+const $=id=>document.getElementById(id),form=$('form'),money=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const prices={'Cermin bunga kawat bulu':35000,'Pot bunga warna-warni':55000,'Vas bunga pink':45000,'Cermin mini hias bunga':30000,'Gantungan kunci cherry couple':25000,'Gantungan kunci cherry':15000,'Gantungan kunci ice cream':15000,'Gantungan kunci donut':15000,'Scrunchie kawat bulu':20000,'Gantungan mini pink cup':15000,'Gantungan kunci cherry bulat':15000,'Gantungan kunci pita couple':15000,'Gantungan kunci pita pink blue':15000,'Gantungan kunci awan biru':15000,'Pot bunga pink putih':60000};
+let currentOrder='',pollTimer=null;
+function revealManual(product,qty,total,name,phone,reason){
+ $('result').style.display='block';$('mode').textContent='QRIS MERCHANT • PEMBAYARAN MANUAL';
+ $('order').textContent='Pesanan: '+product+' × '+qty;$('amount').textContent=money(total);
+ $('qr').hidden=true;$('manual').style.display='block';$('qrText').textContent='Pembayaran menggunakan QRIS merchant. Periksa nama merchant dan nominal sebelum membayar.';
+ $('check').style.display='none';$('paidStatus').textContent=reason||'Setelah transfer, kirim bukti pembayaran kepada admin.';
+ const msg=`Halo Admin FloraCraft 🌷 Saya sudah melakukan pembayaran QRIS manual.\nProduk: ${product}\nJumlah: ${qty}\nTotal: ${money(total)}\nNama: ${name}\nWhatsApp: ${phone}\nMohon bantu cek pembayaran saya.`;
+ $('sendProof').href='https://wa.me/6285719572493?text='+encodeURIComponent(msg);
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();const product=$('product').value,qty=Math.max(1,Math.min(20,Number($('quantity').value)||1)),name=$('name').value.trim(),phone=$('phone').value.trim(),total=(prices[product]||0)*qty;
+ if(!total)return;const btn=$('pay');btn.disabled=true;$('status').textContent='Menghubungkan ke layanan pembayaran…';
+ try{
+  const r=await fetch('/api/create-qris',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product,quantity:qty,name,phone})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||'Layanan QRIS dinamis belum tersedia.');
+  currentOrder=data.orderId;$('result').style.display='block';$('mode').textContent='QRIS DINAMIS • '+(data.expiry||'15 menit');$('order').textContent='Nomor pesanan: '+data.orderId;$('amount').textContent=money(data.amount);
+  $('manual').style.display='none';$('qr').hidden=false;$('qr').src=data.qrUrl||('https://api.qrserver.com/v1/create-qr-code/?size=320x320&data='+encodeURIComponent(data.qrString||''));
+  if(!data.qrUrl&&!data.qrString)throw new Error('Penyedia pembayaran tidak mengembalikan kode QR.');$('check').style.display='block';$('paidStatus').textContent='QRIS aktif. Selesaikan pembayaran sebelum masa berlaku habis.';$('qrText').textContent='Scan kode ini. Nominal sudah ditentukan oleh sistem.';
+  if(pollTimer)clearInterval(pollTimer);pollTimer=setInterval(checkStatus,5000);
+ }catch(err){revealManual(product,qty,total,name,phone,'Mode otomatis belum tersambung ('+err.message+'). Kamu tetap bisa membayar melalui QRIS merchant di bawah.');}
+ finally{btn.disabled=false;$('status').textContent='';}
+});
+async function checkStatus(){if(!currentOrder)return;try{const r=await fetch('/api/order/'+encodeURIComponent(currentOrder));const d=await r.json();$('paidStatus').textContent=d.status==='PAID'?'✅ Pembayaran terverifikasi! Pesanan sudah tercatat. Admin akan menghubungi melalui WhatsApp.':'Status saat ini: '+d.status+'. Halaman akan memeriksa lagi otomatis.';if(d.status==='PAID'&&pollTimer){clearInterval(pollTimer);pollTimer=null}}catch(e){$('paidStatus').textContent='Belum bisa memeriksa status. Coba lagi.'}}
+$('check').addEventListener('click',checkStatus);
+</script></body></html>
